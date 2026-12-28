@@ -64,7 +64,6 @@ namespace PaybookSDK
                     endpoint = "attachments" + parameters;
                 }
 
-                Console.WriteLine(endpoint);
                 JObject response = call(endpoint, method.get);
                 if (response.GetValue("response") != null)
                 {
@@ -105,7 +104,6 @@ namespace PaybookSDK
                 {
                     endpoint = "attachments" + parameters;
                 }
-                Console.WriteLine(endpoint);
                 JObject response = call(endpoint, method.get);
                 return response;
             }
@@ -129,7 +127,6 @@ namespace PaybookSDK
                     parameters = "?token=" + session.token;
                 }
                 JObject response = call("attachments/count" + parameters, method.get);
-                Console.WriteLine(response["response"].ToString());
                 return int.Parse(response["response"]["count"].ToString());
             }
             catch (Error ex)

@@ -40,7 +40,7 @@ namespace QuickStarts
 
                 session = new Session();
                 Session currentSession = session.init(currentUser);
-                Console.WriteLine("token: " + currentSession.token);
+                Console.WriteLine("Session created");
 
                 Site bank_site= new Site();
                 catalogues = new Catalogues();

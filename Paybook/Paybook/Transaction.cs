@@ -70,7 +70,6 @@ namespace PaybookSDK
                 List<Transaction> transaction_jsons;
 
                 JObject response = call("transactions" + parameters, method.get);
-                Console.WriteLine(response["response"].ToString());
                 transaction_jsons = JsonConvert.DeserializeObject<List<Transaction>>(response["response"].ToString());
 
                 return transaction_jsons;
@@ -101,7 +100,6 @@ namespace PaybookSDK
                 }
 
                 JObject response = call("transactions/count" + parameters, method.get);
-                Console.WriteLine(response["response"].ToString());
                 return int.Parse(response["response"]["count"].ToString());
             }
             catch (Error ex)

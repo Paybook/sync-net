@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+    <metadata>
+        <id>Paybook</id>
+        <version>1.0.5</version>
+        <authors>ramossf</authors>
+        <projectUrl>https://github.com/Paybook/sync-net</projectUrl>
+        <requireLicenseAcceptance>false</requireLicenseAcceptance>
+        <description>this is a .net sdk to comunicate with paybook service, in OOP way.</description>
+        <releaseNotes>Security: the library no longer writes API keys, tokens, credentials or 2FA data to the console. Newtonsoft.Json 13.0.1. API host changed to opendata-api.syncfy.com.</releaseNotes>
+        <language>en-US</language>
+        <dependencies>
+            <group targetFramework=".NETFramework4.5">
+                <dependency id="Newtonsoft.Json" version="13.0.1" />
+            </group>
+        </dependencies>
+    </metadata>
+    <files>
+        <file src="lib\Paybook.dll" target="lib\net45\Paybook.dll" />
+    </files>
+</package>
