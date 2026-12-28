@@ -49,7 +49,7 @@ namespace UnitTesting
         [TestMethod]
         public void InicializaAPIKEYIncorrecta()
         {
-            Console.WriteLine("Inicializa API KEY incorrecta: "+ PAYBOOK_WRONG_API_KEY);
+            Console.WriteLine("Inicializa API KEY incorrecta");
             Paybook.init(PAYBOOK_WRONG_API_KEY);
         }
 
@@ -64,7 +64,7 @@ namespace UnitTesting
         [TestMethod]
         public void InicializaAPIKEYCorrecta()
         {
-            Console.WriteLine("Inicializa API KEY correcta: " + PAYBOOK_API_KEY);
+            Console.WriteLine("Inicializa API KEY correcta");
             Paybook.init(PAYBOOK_API_KEY);
         }
 
@@ -136,7 +136,7 @@ namespace UnitTesting
         {
             Console.WriteLine("Crear una sesión para el usuario del paso 8: " + user.id_user);
             session.init(user);
-            Console.WriteLine("token: " + session.token);
+            Console.WriteLine("Session created");
         }
 
         [TestMethod]
@@ -177,7 +177,7 @@ namespace UnitTesting
         {
             Console.WriteLine("Crear una sesión nuevamente para el usuario del paso 8: " + user.id_user);
             session.init(user);
-            Console.WriteLine("token: " + session.token);
+            Console.WriteLine("Session created");
         }
 
         [TestMethod]
@@ -203,7 +203,7 @@ namespace UnitTesting
 
         public void ConsultaCatalogoTipoArchivoAdjunto()
         {
-            Console.WriteLine("Consultar los catálogos de tipos de archivos adjuntos: " + session.token);
+            Console.WriteLine("Consultar los catálogos de tipos de archivos adjuntos");
             List<Attachment_Type> attachment_types = catalogues.get_attachment_types(session);
             Console.WriteLine("account_types: " + attachment_types.Count);
         }
@@ -212,7 +212,7 @@ namespace UnitTesting
 
         public void ConsultarCatalogoTipoPaises()
         {
-            Console.WriteLine("Consultar los catálogos de tipos de paises: " + session.token);
+            Console.WriteLine("Consultar los catálogos de tipos de paises");
             List<Country> countries = catalogues.get_countries(session);
             Console.WriteLine("countries: " + countries.Count + " info:" + countries[1].id_country + ":" +countries[1].name + ":" + countries[1].code);
         }
@@ -220,7 +220,7 @@ namespace UnitTesting
         [TestMethod]
         public void ConsultarCatalogoTipoSitios()
         {
-            Console.WriteLine("Consultar los catálogos de tipos de sitios: " + session.token);
+            Console.WriteLine("Consultar los catálogos de tipos de sitios");
             sites = catalogues.get_sites(session);
             Console.WriteLine("sites: " + sites.Count + "info:" + sites[0].id_site + ":" + sites[0].id_site_organization + ":" + sites[0].id_site_organization_type + ":" + sites[0].name + ":" + sites[0].credentials[0].label + ":" + sites[0].credentials[0].name + ":" + sites[0].credentials[0].required + ":" + sites[0].credentials[0].type + ":" + sites[0].credentials[0].username + ":" + sites[0].credentials[0].validation);            
         }
@@ -228,7 +228,7 @@ namespace UnitTesting
         [TestMethod]
         public void ConsultarCatalogoTipoSitiosTest()
         {
-            Console.WriteLine("Consultar los catálogos de tipos de sitios (test) y guarda el de test token: " + session.token);
+            Console.WriteLine("Consultar los catálogos de tipos de sitios (test) y guarda el de test");
             List<Site> test_sites = catalogues.get_sites(session, "", null, true);
             Console.WriteLine("test_sites: " + test_sites.Count + "info:" + test_sites[0].id_site + ":" + test_sites[0].id_site_organization + ":" + test_sites[0].id_site_organization_type + ":" + test_sites[0].name + ":" + test_sites[0].credentials[0].label + ":" + test_sites[0].credentials[0].name + ":" + test_sites[0].credentials[0].required + ":" + test_sites[0].credentials[0].type + ":" + test_sites[0].credentials[0].username + ":" + test_sites[0].credentials[0].validation);
             test_sites.ForEach(s => { if (s.name == "Token") {
@@ -240,7 +240,7 @@ namespace UnitTesting
         [TestMethod]
         public void ConsultarCatalogoTipoOrganizaciones()
         {
-            Console.WriteLine("Consultar los catálogos de tipos de organizaciones: " + session.token);
+            Console.WriteLine("Consultar los catálogos de tipos de organizaciones");
             List<Site_Organization> site_organizations = catalogues.get_site_organizations(session);
             printInstance(site_organizations[0]);
             Console.WriteLine("site_organizations: " + site_organizations.Count + "info:" + site_organizations[0].avatar + ":" + site_organizations[0].cover+ ":" + site_organizations[0].id_country + ":" + site_organizations[0].id_site_organization+ ":" + site_organizations[0].id_site_organization_type + ":" + site_organizations[0].name + ":" + site_organizations[0].small_cover);
@@ -260,7 +260,7 @@ namespace UnitTesting
         [TestMethod]
         public void ConsultarListaCredenciales()
         {
-            Console.WriteLine("Consultar la lista de credenciales: " + session.token);
+            Console.WriteLine("Consultar la lista de credenciales");
             List<Credentials> credentials_list = credentials.get(session);
             Console.WriteLine("credentials: " + credentials_list.Count);
         }
@@ -273,7 +273,7 @@ namespace UnitTesting
             {
                 credentials_params.Add(item.name, item.name);
             }
-            Console.WriteLine("credentials_params: " + credentials_params.ToString());
+            Console.WriteLine("credentials_params ready");
         }
 
         [TestMethod]
@@ -284,7 +284,7 @@ namespace UnitTesting
             Console.WriteLine("id_credential: " + credentials.id_credential);
             Console.WriteLine("username: " + credentials.username);
             Console.WriteLine("status: " + credentials.status);
-            Console.WriteLine("twofa: " + credentials.twofa);
+            Console.WriteLine("twofa: " + !string.IsNullOrEmpty(credentials.twofa));
         }
 
         [TestMethod]
@@ -321,7 +321,7 @@ namespace UnitTesting
             Console.WriteLine("id_credential: " + credentials.id_credential);
             Console.WriteLine("username: " + credentials.username);
             Console.WriteLine("status: " + credentials.status);
-            Console.WriteLine("twofa: " + credentials.twofa);
+            Console.WriteLine("twofa: " + !string.IsNullOrEmpty(credentials.twofa));
         }
 
         [TestMethod]
@@ -330,12 +330,12 @@ namespace UnitTesting
             Console.WriteLine(" Crear las credenciales de Token (test): " + test_site.id_site);
             credentials_params.RemoveAll();
             credentials_params = new JObject(new JProperty("username", "test"), new JProperty("password", "test"));
-            Console.WriteLine(credentials_params.ToString());
+            Console.WriteLine("credentials_params ready");
             credentials = credentials.init(session, "", test_site.id_site, credentials_params);
             Console.WriteLine("id_credential: " + credentials.id_credential);
             Console.WriteLine("username: " + credentials.username);
             Console.WriteLine("status: " + credentials.status);
-            Console.WriteLine("twofa: " + credentials.twofa);
+            Console.WriteLine("twofa: " + !string.IsNullOrEmpty(credentials.twofa));
         }
 
         [TestMethod]
@@ -368,7 +368,7 @@ namespace UnitTesting
         {
             Console.WriteLine("Manda el token");
             bool twofa = credentials.set_twofa(session, "", "test");
-            Console.WriteLine("Token sent: " + twofa.ToString());
+            Console.WriteLine("Token sent");
         }
 
         [TestMethod]

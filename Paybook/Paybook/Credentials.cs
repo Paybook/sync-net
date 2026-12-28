@@ -33,8 +33,7 @@ namespace PaybookSDK
                     }
                     data.Add(new JProperty("id_site", id_site));
                     data.Add(new JProperty("credentials", credentials));
-                    Console.WriteLine(data.ToString());
-                    credentials_json = call("credentials", method.post, data);
+                    credentials_json = call("credentials/pulls", method.post, data);
                 }
                 if (!string.IsNullOrEmpty(id_site))
                 {
@@ -44,7 +43,6 @@ namespace PaybookSDK
                 {
                     this.id_site = credentials_json["id_site"].ToString();
                 }
-                Console.WriteLine(credentials_json.ToString());
                 Credentials credential = JsonConvert.DeserializeObject<Credentials>(credentials_json["response"].ToString());
                 this.id_credential = credential.id_credential;
                 this.username = credential.username;
@@ -135,8 +133,6 @@ namespace PaybookSDK
                     {
                         this.twofa = item["address"].ToString();
                         this.twofa_config = item["twofa"][0].ToString();
-                        Console.WriteLine(twofa);
-                        Console.WriteLine(twofa_config);
                         break;
                     }
                 }

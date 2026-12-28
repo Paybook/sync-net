@@ -5,9 +5,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyVersion>2.0.0.0</AssemblyVersion>
-    <FileVersion>2.0.0.0</FileVersion>
+    <FileVersion>2.0.1.0</FileVersion>
     <Title>Paybook</Title>
-    <Version>2.0.0</Version>
+    <Version>2.0.1</Version>
     <PackageId>$(AssemblyName)</PackageId>
     <Description>this is a .net(v.8.0) sdk to comunicate with paybook service, in OOP way.</Description>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>

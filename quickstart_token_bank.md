@@ -46,7 +46,7 @@ Console.WriteLine(currentUser.name + " " + currentUser.id_user);
 
 session = new Session();
 currentSession = session.init(currentUser);
-Console.WriteLine(currentSession.token);
+Console.WriteLine("Session created");
 ```
 
 ####2. Consultamos el catálogo de las instituciones de Paybook:
@@ -176,7 +176,7 @@ Ahora hay que ingresar el valor del token, el cual lo podemos solicitar en pytho
 Console.WriteLine("Ingresa el código de seguridad: ");
 string twofa_value = Console.ReadLine();
 bool twofa = bank_credentials.set_twofa(currentSession, twofa_value: twofa_value);
-Console.WriteLine("Twofa: " + twofa.ToString());
+Console.WriteLine("Twofa received");
 ```
 
 Una vez que el token bancario es enviado, volvemos a polear por medio de un bucle buscando que el estatus sea 102, es decir, que el token haya sido validado y ahora Paybook se encuentre sincronzando a nuestra institución bancaria, o bien, buscando el estatus 401, es decir, que el token no haya sido validado y por tanto lo tengamos que volver a enviar:
