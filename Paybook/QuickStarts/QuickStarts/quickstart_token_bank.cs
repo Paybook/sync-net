@@ -42,7 +42,7 @@ namespace QuickStarts
 
                 session = new Session();
                 currentSession = session.init(currentUser);
-                Console.WriteLine(currentSession.token);
+                Console.WriteLine("Session created");
 
                 Site bank_site = new Site();
                 catalogues = new Catalogues();
@@ -88,7 +88,7 @@ namespace QuickStarts
 
                 bool twofa = bank_credentials.set_twofa(currentSession, twofa_value: twofa_value);
 
-                Console.WriteLine("Twofa: " + twofa.ToString());
+                Console.WriteLine("Twofa received");
                 Console.WriteLine("Esperando validacion de token ...");
 
                 string status_102_or_401 = string.Empty;

@@ -46,7 +46,7 @@ namespace QuickStarts
 
                 session = new Session();
                 Session currentSession = session.init(new_user);
-                Console.WriteLine("Session token: " + currentSession.token);
+                Console.WriteLine("Session created");
 
                 bool session_verified = currentSession.verify();
                 Console.WriteLine("Session verified: " + session_verified);
