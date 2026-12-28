@@ -93,7 +93,7 @@ Para sincronizar las facturas del SAT primero tenemos que crear una sesión, la 
 ```C#
 session = new Session();
 Session currentSession = session.init(new_user);
-Console.WriteLine("Session token: " + currentSession.token);
+Console.WriteLine("Session created");
 ```
 
 ####8. Podemos validar la sesión creada:

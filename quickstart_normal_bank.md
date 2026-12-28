@@ -45,7 +45,7 @@ Console.WriteLine(currentUser.name + " " + currentUser.id_user);
 
 session = new Session();
 currentSession = session.init(currentUser);
-Console.WriteLine(currentSession.token);				
+Console.WriteLine("Session created");				
 ```
 
 ####2. Consultamos el catálogo de las instituciones de Paybook:
